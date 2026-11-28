@@ -1771,6 +1771,40 @@ h1, h2, h3, p, li, a { overflow-wrap: break-word; }
   color: var(--text-muted);
 }
 
+/* Portrait video: kept to a phone-sized column on the right, same quiet border as the stills. */
+.selected__figure--video { justify-self: end; width: 100%; max-width: 360px; }
+
+.loop { position: relative; }
+
+.loop__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #e9f0f9;
+}
+
+.loop__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.loop__toggle:hover { background: #ffffff; }
+.loop__toggle:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
 .selected__figure figcaption strong { font-weight: 500; color: var(--text-primary); }
 
 .shot figcaption {
@@ -2121,6 +2155,10 @@ a.entry__media:hover img { border-color: var(--border-strong); }
   .screens-group__shots--phone { grid-template-columns: 1fr; }
   .screens-group__shots--phone .shot:last-child { max-width: 240px; }
   .identity { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .selected__figure--video { justify-self: start; max-width: 320px; }
 }
 
 @media (max-width: 560px) {

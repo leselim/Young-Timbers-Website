@@ -43,6 +43,14 @@ export const PROJECTS = [
     image: '/work/restart/restart-workspaces.jpg',
     imageAlt: 'The RESTART workspaces screen',
     imageSize: [1000, 625],
+    /* Optional. When present, the homepage shows this short silent loop
+       instead of the still image. Keep it to a few headline screens. */
+    video: {
+      src: '/work/restart/restart-overview.mp4',
+      poster: '/work/restart/restart-overview-poster.jpg',
+      label: 'A short silent overview of the RESTART app',
+      size: [576, 1024],
+    },
   },
 ];
 

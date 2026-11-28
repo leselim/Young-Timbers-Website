@@ -59,8 +59,15 @@ const assets = {};
 const IMG = /src="\/work\/([a-z0-9-]+)\/([a-z0-9-]+)\.jpg"/g;
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 /* React 19 may add <link rel="preload"> hints to static markup; the preview has no use for them. */
+/* Short loops are embedded as data URIs too, so the preview stays one file. */
+const dataUri = (file, type) =>
+  `data:${type};base64,${readFileSync(resolve(root, 'public', file.replace(/^\//, ''))).toString('base64')}`;
+const embedVideo = (html) =>
+  html
+    .replace(/src="(\/work\/[a-z0-9-]+\/[a-z0-9-]+\.mp4)"/g, (_, f) => `src="${dataUri(f, 'video/mp4')}"`)
+    .replace(/poster="(\/work\/[a-z0-9-]+\/[a-z0-9-]+\.jpg)"/g, (_, f) => `poster="${dataUri(f, 'image/jpeg')}"`);
 const embed = (html) =>
-  html.replace(/<link rel="preload"[^>]*>/g, '').replace(IMG, (_, project, name) => {
+  embedVideo(html).replace(/<link rel="preload"[^>]*>/g, '').replace(IMG, (_, project, name) => {
     const key = `${project}/${name}`;
     if (!assets[key]) {
       const file = readFileSync(resolve(root, `public/work/${project}/${name}.jpg`));
