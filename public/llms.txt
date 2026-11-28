@@ -16,6 +16,10 @@ We work with founders and startups, growing businesses and established organisat
 3. **Engineer the technology:** MVP development, custom software and web platforms.
 4. **Take it to market and grow:** growth strategy, digital marketing and market distribution, continuing after launch.
 
+## Work
+Our work page (https://youngtimbers.co.za/work) separates independent ventures from client work.
+- **RESTART (Independent venture):** a personal continuity workspace that helps people organise what matters, manage their time and pick up where they left off when life interrupts their plans. In development. Full product page: https://youngtimbers.co.za/work/restart
+
 ## Capabilities
 - **Brand Strategy & Identity:** brand positioning, brand strategy, messaging frameworks, visual identity development.
 - **Product Design & Experience:** product strategy, UI/UX research, user journey mapping, wireframing, interactive prototyping, design systems.

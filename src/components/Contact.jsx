@@ -182,7 +182,11 @@ function useContactCarousel(trackRef, dotsRef) {
 
     /* "Start a Project" opens the message panel rather than the
        details panel; the plain "Contact" nav link does not. */
-    const jumpLinks = Array.from(document.querySelectorAll('[data-contact-target="form"]'));
+    /* Delegated, so "Start a Project" buttons that appear later (or on
+       other pages) behave the same as the ones present at mount. */
+    const onDocClick = (e) => {
+      if (e.target instanceof Element && e.target.closest('[data-contact-target="form"]')) onJump();
+    };
     const onJump = () => {
       if (!enabled) return;
       window.setTimeout(() => {
@@ -193,14 +197,14 @@ function useContactCarousel(trackRef, dotsRef) {
         });
       }, 250);
     };
-    jumpLinks.forEach((link) => link.addEventListener('click', onJump));
+    document.addEventListener('click', onDocClick);
 
     return () => {
       track.removeEventListener('scroll', onScroll);
       mq.removeEventListener('change', queueSync);
       window.removeEventListener('resize', queueSync);
       window.removeEventListener('orientationchange', onOrientation);
-      jumpLinks.forEach((link) => link.removeEventListener('click', onJump));
+      document.removeEventListener('click', onDocClick);
       if (s.frame) window.cancelAnimationFrame(s.frame);
       if (syncFrame) window.cancelAnimationFrame(syncFrame);
       disable();

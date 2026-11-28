@@ -37,12 +37,12 @@ __CSS__
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-skip>Skip to content</a>
 
 <!-- ===================== HEADER ===================== -->
 <header class="site-header" id="top">
   <div class="container header__inner">
-    <a class="brand" href="#top" aria-label="Young Timbers, back to top">
+    <a class="brand" href="#/" aria-label="Young Timbers, home">
       <img class="brand__logo" src="__LOGO__" alt="Young Timbers" width="286" height="53">
     </a>
 
@@ -52,9 +52,11 @@ __CSS__
 
     <nav class="nav" id="site-nav" aria-label="Primary">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#top">About</a></li>
-        <li><a class="nav__link" href="#services">Capabilities</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" data-nav="top" href="#/">Home</a></li>
+        <li><a class="nav__link" data-nav="about" href="#about">About</a></li>
+        <li><a class="nav__link" data-nav="services" href="#services">Capabilities</a></li>
+        <li><a class="nav__link" data-nav="work" href="#/work">Work</a></li>
+        <li><a class="nav__link" data-nav="contact" href="#contact">Contact</a></li>
       </ul>
 
       <ul class="social" aria-label="Social">
@@ -79,7 +81,8 @@ __CSS__
   <div class="scroll-progress" aria-hidden="true" style="transform:scaleX(0)"></div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
+<div class="page-view" id="view-home" data-view="home">
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
@@ -262,6 +265,9 @@ __CSS__
       </ul>
     </div>
   </section>
+
+  <!-- ===================== SELECTED WORK ===================== -->
+  __SELECTED_WORK__
 
   <!-- ===================== FAQ ===================== -->
   <section class="faq" id="faq" data-reveal>
@@ -484,6 +490,16 @@ __CSS__
     </div>
   </section>
 
+</div>
+<div class="page-view" id="view-work" data-view="work" hidden>
+__WORK_PAGE__
+</div>
+<div class="page-view" id="view-restart" data-view="restart" hidden>
+__RESTART_PAGE__
+</div>
+<div class="page-view" id="view-not-found" data-view="not-found" hidden>
+__NOT_FOUND_PAGE__
+</div>
 </main>
 
 <footer class="site-footer">
@@ -508,6 +524,10 @@ __CSS__
   root.classList.add('js');
 
   var ENDPOINT = '__ENDPOINT__';
+  var ASSETS = __ASSETS__;
+  toArray(document.querySelectorAll('img[data-asset]')).forEach(function (img) {
+    img.src = ASSETS[img.getAttribute('data-asset')];
+  });
 
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   function reduceMotion() { return motionQuery.matches; }
@@ -674,29 +694,112 @@ __CSS__
     }, 2000);
   }
 
-  /* ---------- scroll spy ---------- */
-  function initScrollSpy() {
-    var main = document.getElementById('main');
-    if (!main || !('IntersectionObserver' in window)) return;
+  /* ---------- pages and navigation ----------
+     The preview opens from disk, so pages use #/path addresses
+     here. The deployed site uses real paths (/work, /work/restart)
+     with the same pages. Fragments such as #services are sections
+     of the home page. */
+  var currentView = 'home';
+  var spyId = 'top';
+  var navLinks = {};
+  toArray(document.querySelectorAll('.nav__link[data-nav]')).forEach(function (link) {
+    navLinks[link.getAttribute('data-nav')] = link;
+  });
 
-    var links = {};
-    toArray(document.querySelectorAll('.nav__link[href^="#"]')).forEach(function (link) {
-      links[link.getAttribute('href').slice(1)] = link;
+  var TITLES = {
+    'home': 'Young Timbers | Independent Digital Product Studio',
+    'work': 'Work | Young Timbers',
+    'restart': 'RESTART | Work | Young Timbers',
+    'not-found': 'Page not found | Young Timbers'
+  };
+
+  function setNav(id) {
+    Object.keys(navLinks).forEach(function (key) {
+      if (key === id) navLinks[key].setAttribute('aria-current', 'true');
+      else navLinks[key].removeAttribute('aria-current');
+    });
+  }
+
+  function parseHash() {
+    var h = window.location.hash;
+    if (h.indexOf('#/') === 0) return { path: h.slice(1).replace(/\/+$/, '') || '/', anchor: '' };
+    return { path: '/', anchor: h.slice(1) };
+  }
+
+  function viewFor(path) {
+    if (path === '/') return 'home';
+    if (path === '/work') return 'work';
+    if (path === '/work/restart') return 'restart';
+    return 'not-found';
+  }
+
+  function scrollToId(id, behavior) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: behavior, block: 'start' });
+  }
+
+  function showView(first) {
+    var loc = parseHash();
+    var view = viewFor(loc.path);
+    var changed = view !== currentView;
+    toArray(document.querySelectorAll('[data-view]')).forEach(function (el) {
+      el.hidden = el.getAttribute('data-view') !== view;
+    });
+    currentView = view;
+    document.title = TITLES[view];
+    setNav(view === 'work' || view === 'restart' ? 'work' : view === 'home' ? spyId : null);
+
+    if (loc.anchor && view === 'home') {
+      window.requestAnimationFrame(function () { scrollToId(loc.anchor, first ? 'auto' : scrollMode()); });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    if (!first && changed) {
+      var main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    }
+    window.dispatchEvent(new Event('scroll'));
+  }
+
+  function initRouter() {
+    window.addEventListener('hashchange', function () { showView(false); });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+
+      var skip = t.closest('[data-skip]');
+      if (skip) {
+        e.preventDefault();
+        var m = document.getElementById('main');
+        if (m) { m.focus(); m.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+        return;
+      }
+
+      /* A link to the address we are already on does not fire
+         hashchange, so scroll to the right place ourselves. */
+      var link = t.closest('a[href^="#"]');
+      if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var href = link.getAttribute('href');
+      var here = window.location.hash || '#/';
+      if (href === here) { e.preventDefault(); showView(false); }
     });
 
-    var ids = ['services', 'contact'].filter(function (id) { return document.getElementById(id); });
-    if (!ids.length) return;
+    showView(true);
+  }
+
+  /* ---------- scroll spy (home page only) ---------- */
+  function initScrollSpy() {
+    var ids = ['about', 'services', 'contact'].filter(function (id) { return document.getElementById(id); });
+    if (!ids.length || !('IntersectionObserver' in window)) return;
 
     var visible = Object.create(null);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-      var current = null;
+      var current = 'top';
       ids.forEach(function (id) { if (visible[id]) current = id; });
-      if (!current) current = 'top';
-      Object.keys(links).forEach(function (id) {
-        if (id === current) links[id].setAttribute('aria-current', 'true');
-        else links[id].removeAttribute('aria-current');
-      });
+      spyId = current;
+      if (currentView === 'home') setNav(spyId);
     }, { rootMargin: '-45% 0px -45% 0px' });
 
     ids.forEach(function (id) { io.observe(document.getElementById(id)); });
@@ -1081,6 +1184,7 @@ __CSS__
   toArray(document.querySelectorAll('.js-form')).forEach(initForm);
   initReveal();
   initScrollSpy();
+  initRouter();
   initBackToTop();
   initContactCarousel();
   initProcess();

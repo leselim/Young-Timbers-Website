@@ -2,16 +2,24 @@
    Builds docs/preview.html
 
    The preview is a single, self-contained file: the project
-   stylesheet is inlined and the wordmark is embedded, so it
-   opens straight from the file system and can be emailed or
-   dropped on any static host. Run it after editing
-   src/index.css so the preview never drifts from the app.
+   stylesheet is inlined, the wordmark and project images are
+   embedded, and the Work and project pages are rendered from
+   the same React components the deployed site uses. It opens
+   straight from the file system and can be emailed or dropped
+   on any static host.
 
+   Run it after editing src/index.css, src/content or any page,
+   so the preview never drifts from the app:
+
+       npm install
        node build/build-preview.mjs
+
+   It uses esbuild, which is installed with Vite.
    ========================================================= */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as esbuild from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -29,7 +37,44 @@ const logo = readFileSync(resolve(root, 'public/young-timbers-logo.png')).toStri
 const favicon = readFileSync(resolve(root, 'public/favicon.svg')).toString('base64');
 const portrait = readFileSync(resolve(root, 'public/leseli-morakile.jpg')).toString('base64');
 
+/* ---- render the React pages to static HTML ---- */
+const bundle = resolve(here, '.render-pages.bundle.mjs');
+await esbuild.build({
+  entryPoints: [resolve(here, 'render-pages.jsx')],
+  outfile: bundle,
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  jsx: 'automatic',
+  define: { 'process.env.NODE_ENV': '"production"' },
+  banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+  logLevel: 'warning',
+});
+const { renderAll } = await import(pathToFileURL(bundle).href);
+const pages = renderAll();
+rmSync(bundle, { force: true });
+
+/* ---- images: every /work/<project>/<name>.jpg used by the pages is embedded once ---- */
+const assets = {};
+const IMG = /src="\/work\/([a-z0-9-]+)\/([a-z0-9-]+)\.jpg"/g;
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+/* React 19 may add <link rel="preload"> hints to static markup; the preview has no use for them. */
+const embed = (html) =>
+  html.replace(/<link rel="preload"[^>]*>/g, '').replace(IMG, (_, project, name) => {
+    const key = `${project}/${name}`;
+    if (!assets[key]) {
+      const file = readFileSync(resolve(root, `public/work/${project}/${name}.jpg`));
+      assets[key] = `data:image/jpeg;base64,${file.toString('base64')}`;
+    }
+    return `data-asset="${key}" src="${PIXEL}"`;
+  });
+
 const html = readFileSync(resolve(here, 'preview.template.html'), 'utf8')
+  .replace('__SELECTED_WORK__', () => embed(pages.selected))
+  .replace('__WORK_PAGE__', () => embed(pages.work))
+  .replace('__RESTART_PAGE__', () => embed(pages.restart))
+  .replace('__NOT_FOUND_PAGE__', () => embed(pages.notFound))
+  .replace('__ASSETS__', () => JSON.stringify(assets))
   .replace('__CSS__', () => css)
   .replace('__LOGO__', () => `data:image/png;base64,${logo}`)
   .replace('__FAVICON__', () => `data:image/svg+xml;base64,${favicon}`)
@@ -37,4 +82,4 @@ const html = readFileSync(resolve(here, 'preview.template.html'), 'utf8')
   .replace('__ENDPOINT__', () => ENDPOINT);
 
 writeFileSync(resolve(root, 'docs/preview.html'), html);
-console.log(`docs/preview.html written (${(html.length / 1024).toFixed(0)} kB)`);
+console.log(`docs/preview.html written (${(html.length / 1024).toFixed(0)} kB, ${Object.keys(assets).length} images)`);

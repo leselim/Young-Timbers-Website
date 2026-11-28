@@ -3,12 +3,11 @@
 The youngtimbers.co.za site, rebuilt as a React application.
 
 The design is unchanged. `src/index.css` opens with the original stylesheet exactly as it
-was — same tokens, same layout, same type scale, same breakpoints — and everything added
-for this build sits below a marked divider near the end of the file. Copy, navigation,
-section order and footer are carried over as they were.
+was — same tokens, same layout, same type scale, same breakpoints, and everything added
+for this build sits below a marked divider near the end of the file. Copy and footer are carried over as they were.
 
-What is new: the wordmark is now an image, the capabilities line runs as a ticker, and
-there is a motion layer over the whole page.
+What is new: the wordmark is now an image, the capabilities line runs as a ticker, there is
+a motion layer, and the site now has separate Work and project pages.
 
 ## Stack
 
@@ -32,44 +31,81 @@ npm run preview  # serve the built output
 redirect to `index.html`. Point Netlify at the repository and it needs no further
 configuration.
 
+## Pages and routes
+
+| Route | Page |
+|---|---|
+| `/` | Home: hero, capabilities, about, process, services, selected work, FAQ, founder, contact |
+| `/work` | Work: independent ventures and client work, grouped |
+| `/work/restart` | RESTART project page (a short showcase) |
+| anything else | Not found page |
+
+The navigation is Home, About, Capabilities, Work and Contact. About, Capabilities and
+Contact are sections of the home page and scroll there from any page. Routing is a small
+History API router in `src/lib/router.jsx` (back button, scroll reset, focus moved to the
+main area after each navigation). `netlify.toml` serves `index.html` for every path so
+direct links work.
+
+## Portfolio standard for independent ventures
+
+The portfolio shows what we can build. It does not document how our products work.
+Every venture page follows the same rule.
+
+Show: name, slogan, a short description, the human problem, our philosophy at a high level,
+two or three carefully chosen screens, our role, current status and the original visual identity.
+
+Never publish: workflows, full feature lists, product rules, technology stack or architecture,
+data handling, engineering decisions, test figures, unreleased features, roadmaps, navigation
+maps or user journeys. Check screenshots too, since labels inside an image are public text.
+
+Withheld material is removed from this repository and from `public/`, not hidden with CSS or
+scripts. Keep full product documentation, extra screenshots and technical notes in the private
+internal documentation, never in this repo.
+
+## Adding a project
+
+1. Add an entry to `src/content/projects.js` (`kind` is `venture` or `client`). It appears on
+   the Work page automatically, in the right group. Groups with no projects are not shown.
+2. Add two or three screenshots to `public/work/<slug>/`, following the standard above.
+3. If it has its own page, build the page component in `src/pages/`, set `page: true` on the
+   entry, and register it in `PROJECT_PAGES` in `src/App.jsx` and in `build/render-pages.jsx`.
+
 ## Structure
 
 ```
 index.html              Vite entry, meta and font loading
 netlify.toml            build command, publish dir, SPA redirect
 public/                 copied to the site root at build time
-  favicon.svg
-  young-timbers-logo.png
-  young-timbers-logo@2x.png
-  Young-Timbers-Design-Overview.pdf
+  work/restart/         the three RESTART images used publicly
 src/
   main.jsx              mounts the app
-  App.jsx               section order
-  index.css             the original stylesheet + the interaction layer
+  App.jsx               routes and home page section order
+  index.css             the original stylesheet + the interaction layer + page styles
+  content/projects.js   project registry (Work page and homepage selection)
+  lib/router.jsx        router, Link, in-page jump button
   lib/motion.js         easing curves and shared variants
-  components/           Header, Hero, Capabilities (ticker), Intro, Process, Services
-                        (Our capabilities), Faq, Founder, Contact, ContactForm, Footer
+  components/           Header, Hero, Capabilities, Intro, Process, Services,
+                        SelectedWork, Faq, Founder, Contact, ContactForm, Footer
+  pages/                WorkPage, RestartPage, NotFound
 build/                  generates the standalone preview
 docs/
   preview.html          single self-contained file, opens without a build step
-  Young-Timbers-Design-Overview.pdf
 ```
 
 Assets live in `public/`, so they are referenced by URL (`/young-timbers-logo.png`) rather
-than imported. That keeps the paths identical in development and in production.
+than imported.
 
 ## The preview file
 
-`docs/preview.html` is the whole site in one file — stylesheet inlined, wordmark embedded.
-It mirrors the React app: same markup, same CSS, same interactions. Open it straight from
-the file system, email it, or drop it on any static host.
-
-The template in `build/preview.template.html` carries the same copy as the components, so
-copy changes need to be made in both places. Rebuild it after editing `src/index.css` or the
-template so the two do not drift:
+`docs/preview.html` is the whole site in one file, with all pages and screenshots embedded.
+Because it opens from the file system, it uses hash routes (`#/work`, `#/work/restart`).
+The Work, RESTART and Not found markup is rendered from the same React components as the
+site, so those pages cannot drift. The home page and header live in
+`build/preview.template.html` and still need matching edits when copy changes there.
+Rebuild after changes:
 
 ```bash
-node build/build-preview.mjs
+npm run build:preview
 ```
 
 ## The contact form

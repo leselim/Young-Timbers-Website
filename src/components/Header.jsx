@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Link, useRoute } from '../lib/router.jsx';
 
 /* Lives in /public, so it is referenced by URL rather than imported -
    the file ships as-is and keeps a stable, cacheable path. */
 const LOGO = '/young-timbers-logo.png';
 const LOGO_2X = '/young-timbers-logo@2x.png';
 
+/* Home, About, Capabilities, Work, Contact. About, Capabilities and
+   Contact are sections of the homepage; Work is its own page. */
 const LINKS = [
-  { id: 'top', label: 'About' },
-  { id: 'services', label: 'Capabilities' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'top', to: '/', label: 'Home' },
+  { id: 'about', to: '/#about', label: 'About' },
+  { id: 'services', to: '/#services', label: 'Capabilities' },
+  { id: 'work', to: '/work', label: 'Work' },
+  { id: 'contact', to: '/#contact', label: 'Contact' },
 ];
 
 export default function Header() {
@@ -18,7 +23,9 @@ export default function Header() {
   const headerRef = useRef(null);
   const navRef = useRef(null);
   const toggleRef = useRef(null);
-  const reduce = useReducedMotion();
+  const { path } = useRoute();
+  const onHome = path === '/';
+  const onWork = path === '/work' || path.startsWith('/work/');
 
   /* Hairline progress indicator, painted over the header's
      existing bottom rule so it adds no height. */
@@ -63,9 +70,11 @@ export default function Header() {
     return () => wide.removeEventListener('change', sync);
   }, [close]);
 
-  /* ---- which section is in view ---- */
+  /* ---- which section is in view (homepage only) ---- */
   useEffect(() => {
-    const sections = ['services', 'contact']
+    setCurrent('top');
+    if (!onHome) return undefined;
+    const sections = ['about', 'services', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     if (!sections.length || !('IntersectionObserver' in window)) return undefined;
@@ -82,19 +91,9 @@ export default function Header() {
 
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [onHome]);
 
-  /* Keeps "#top" out of the address bar, as the static site did. */
-  const onTop = (e) => {
-    e.preventDefault();
-    close();
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    try {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    } catch {
-      /* the scroll already happened */
-    }
-  };
+  const active = onWork ? 'work' : onHome ? current : null;
 
   return (
     <header
@@ -104,7 +103,7 @@ export default function Header() {
       {...(navOpen ? { 'data-nav-open': '' } : {})}
     >
       <div className="container header__inner">
-        <a className="brand" href="#top" onClick={onTop} aria-label="Young Timbers, back to top">
+        <Link className="brand" to="/" onClick={close} aria-label="Young Timbers, home">
           <img
             className="brand__logo"
             src={LOGO}
@@ -114,7 +113,7 @@ export default function Header() {
             height="53"
             decoding="async"
           />
-        </a>
+        </Link>
 
         <button
           className="nav-toggle"
@@ -135,14 +134,14 @@ export default function Header() {
           <ul className="nav__list">
             {LINKS.map((link) => (
               <li key={link.id}>
-                <a
+                <Link
                   className="nav__link"
-                  href={`#${link.id}`}
-                  onClick={link.id === 'top' ? onTop : close}
-                  {...(current === link.id ? { 'aria-current': 'true' } : {})}
+                  to={link.to}
+                  onClick={close}
+                  {...(active === link.id ? { 'aria-current': 'true' } : {})}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
