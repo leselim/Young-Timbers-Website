@@ -76,7 +76,7 @@ internal documentation, never in this repo.
 index.html              Vite entry, meta and font loading
 netlify.toml            build command, publish dir, SPA redirect
 public/                 copied to the site root at build time
-  work/restart/         the three RESTART images used publicly
+  work/restart/         the RESTART screens and short silent video used publicly
 src/
   main.jsx              mounts the app
   App.jsx               routes and home page section order

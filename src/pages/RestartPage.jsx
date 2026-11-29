@@ -23,7 +23,7 @@ const IMG = '/work/restart/';
 
 const FACTS = [
   { label: 'Developed by', value: 'Young Timbers, as an independent venture' },
-  { label: 'Category', value: 'Personal productivity software' },
+  { label: 'Category', value: 'Personal planning and recovery software' },
   { label: 'Our role', value: 'Strategy, brand, design and engineering' },
   { label: 'Status', value: 'In development' },
 ];
@@ -31,7 +31,7 @@ const FACTS = [
 const PHILOSOPHY = [
   { title: 'Built for returning', copy: 'Most tools celebrate the start. We design for the moment someone comes back.' },
   { title: 'Never behind', copy: 'Nothing in the product should make a person feel they have fallen short.' },
-  { title: 'Calm and clear', copy: 'A quiet interface that stays out of the way of the work.' },
+  { title: 'From clutter to clarity', copy: 'A busy head needs a clear next step, not another list.' },
 ];
 
 const SWATCHES = [
@@ -124,8 +124,9 @@ export default function RestartPage() {
             </div>
             <div className="project__intro-body">
               <p className="project__lede">
-                A personal continuity workspace that helps people organise what matters, manage
-                their time and pick up where they left off when life interrupts their plans.
+                A personal recovery, planning and momentum app for founders, freelancers, managers,
+                students, job seekers and anyone keeping up with everyday life. It helps people see
+                what matters, what can wait and what to do next.
               </p>
               <Details items={FACTS} />
             </div>
@@ -136,7 +137,7 @@ export default function RestartPage() {
               src={`${IMG}restart-workspaces.jpg`}
               alt="The RESTART workspaces screen"
               width="1000"
-              height="625"
+              height="701"
               decoding="async"
             />
           </figure>
@@ -147,6 +148,11 @@ export default function RestartPage() {
         <p className="project__text">
           Plans rarely survive a real week. When one slips, the cost is not the lost hour. It is
           the lost thread.
+        </p>
+        <p className="project__text">
+          Anyone can fall behind: a founder between launches, a freelancer juggling clients, a
+          student before exams, someone looking for work, a household that never stops. RESTART is
+          for the moment after, when the way back should feel simple.
         </p>
         <p className="project__quote">
           The problem is not motivation. It is that picking things back up costs more than it

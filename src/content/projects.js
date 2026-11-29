@@ -34,21 +34,21 @@ export const PROJECTS = [
     slug: 'restart',
     name: 'RESTART',
     kind: 'venture',
-    category: 'Personal productivity software',
+    category: 'Personal planning and recovery software',
     status: 'In development',
     featured: true,
     page: true,
     summary:
-      'A personal continuity workspace that helps people organise what matters, manage their time and pick up where they left off when life interrupts their plans.',
+      'A personal recovery and planning app for anyone who has fallen behind. It turns a crowded head into a clear next step, and helps people pick things back up without starting over.',
     image: '/work/restart/restart-workspaces.jpg',
     imageAlt: 'The RESTART workspaces screen',
-    imageSize: [1000, 625],
+    imageSize: [1000, 701],
     /* Optional. When present, the homepage shows this short silent loop
        instead of the still image. Keep it to a few headline screens. */
     video: {
       src: '/work/restart/restart-overview.mp4',
       poster: '/work/restart/restart-overview-poster.jpg',
-      label: 'A short silent overview of the RESTART app',
+      label: 'A short silent overview of the RESTART app: its welcome screen, Today and Workspaces',
       size: [576, 1024],
     },
   },

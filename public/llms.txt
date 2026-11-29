@@ -18,7 +18,7 @@ We work with founders and startups, growing businesses and established organisat
 
 ## Work
 Our work page (https://youngtimbers.co.za/work) separates independent ventures from client work.
-- **RESTART (Independent venture):** a personal continuity workspace that helps people organise what matters, manage their time and pick up where they left off when life interrupts their plans. In development. Full product page: https://youngtimbers.co.za/work/restart
+- **RESTART (Independent venture):** a personal recovery, planning and momentum app for anyone who has fallen behind, including founders, freelancers, managers, students and job seekers. It helps people see what matters, what can wait and what to do next. In development. Full product page: https://youngtimbers.co.za/work/restart
 
 ## Capabilities
 - **Brand Strategy & Identity:** brand positioning, brand strategy, messaging frameworks, visual identity development.
