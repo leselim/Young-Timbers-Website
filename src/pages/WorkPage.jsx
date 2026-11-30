@@ -6,7 +6,7 @@ import { KINDS, groupedProjects, projectPath } from '../content/projects.js';
 
    The portfolio. Projects are grouped by kind (independent
    ventures, client work) and only kinds that have projects
-   are shown. The featured project gets the wider layout.
+   are shown. Every project gets the same wide layout.
    ========================================================= */
 
 function Entry({ project }) {
@@ -81,7 +81,7 @@ export default function WorkPage() {
               <h2 className="work-group__label eyebrow">{group.label}</h2>
               <ul className="work-items">
                 {group.projects.map((project) => (
-                  <li key={project.slug} className={project.featured ? 'work-item work-item--featured' : 'work-item'}>
+                  <li key={project.slug} className="work-item work-item--featured">
                     <Entry project={project} />
                   </li>
                 ))}
