@@ -2174,3 +2174,55 @@ a.entry__media:hover img { border-color: var(--border-strong); }
 @media print {
   .shot { break-inside: avoid; }
 }
+
+
+/* =========================================================
+   BEAUVEN PAGE ADDITIONS
+   A client project page. It reuses the project page layout;
+   these rules add only the plain mark, the guide spreads, the
+   single and phone screen layouts and the website recording.
+   No new colours.
+   ========================================================= */
+
+.identity__mark--plain { background: transparent; border-radius: 0; }
+
+.spreads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.screens-group__shots--single { grid-template-columns: minmax(0, 1fr); }
+.screens-group__shots--phones { grid-template-columns: repeat(2, minmax(0, 240px)); }
+
+/* The first group sits directly under the section padding, so it needs no rule above it. */
+.project__screens .screens-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.film { margin: var(--space-4) 0 0; max-width: 720px; }
+
+.film__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #e5dccc;
+}
+
+.film figcaption {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .spreads { grid-template-columns: minmax(0, 1fr); }
+  .screens-group__shots--phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

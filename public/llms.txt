@@ -19,6 +19,7 @@ We work with founders and startups, growing businesses and established organisat
 ## Work
 Our work page (https://youngtimbers.co.za/work) separates independent ventures from client work.
 - **RESTART (Independent venture):** a personal recovery, planning and momentum app for anyone who has fallen behind, including founders, freelancers, managers, students and job seekers. It helps people see what matters, what can wait and what to do next. In development. Full product page: https://youngtimbers.co.za/work/restart
+- **Beauven (Client project):** a complete brand identity and launch website for a women's intimatewear label, covering strategy, identity, web design and engineering, with a full brand identity guide. Launching 28 February 2027. Full project page: https://youngtimbers.co.za/work/beauven
 
 ## Capabilities
 - **Brand Strategy & Identity:** brand positioning, brand strategy, messaging frameworks, visual identity development.

@@ -52,6 +52,20 @@ export const PROJECTS = [
       size: [576, 1024],
     },
   },
+  {
+    slug: 'beauven',
+    name: 'Beauven',
+    kind: 'client',
+    category: 'Brand identity and website',
+    status: 'Launching 28 February 2027',
+    featured: false,
+    page: true,
+    summary:
+      'A complete brand identity and launch website for a women\'s intimatewear label, built around comfort without compromise and confidence without restriction.',
+    image: '/work/beauven/beauven-store.jpg',
+    imageAlt: 'The Beauven launch website, with a cocoa panel counting down to the store opening',
+    imageSize: [1800, 1100],
+  },
 ];
 
 export const featuredProject = () => PROJECTS.find((p) => p.featured) ?? PROJECTS[0];

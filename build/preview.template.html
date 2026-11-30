@@ -497,6 +497,9 @@ __WORK_PAGE__
 <div class="page-view" id="view-restart" data-view="restart" hidden>
 __RESTART_PAGE__
 </div>
+<div class="page-view" id="view-beauven" data-view="beauven" hidden>
+__BEAUVEN_PAGE__
+</div>
 <div class="page-view" id="view-not-found" data-view="not-found" hidden>
 __NOT_FOUND_PAGE__
 </div>
@@ -739,6 +742,7 @@ __NOT_FOUND_PAGE__
     'home': 'Young Timbers | Independent Digital Product Studio',
     'work': 'Work | Young Timbers',
     'restart': 'RESTART | Work | Young Timbers',
+    'beauven': 'Beauven | Work | Young Timbers',
     'not-found': 'Page not found | Young Timbers'
   };
 
@@ -759,6 +763,7 @@ __NOT_FOUND_PAGE__
     if (path === '/') return 'home';
     if (path === '/work') return 'work';
     if (path === '/work/restart') return 'restart';
+    if (path === '/work/beauven') return 'beauven';
     return 'not-found';
   }
 
@@ -776,7 +781,7 @@ __NOT_FOUND_PAGE__
     });
     currentView = view;
     document.title = TITLES[view];
-    setNav(view === 'work' || view === 'restart' ? 'work' : view === 'home' ? spyId : null);
+    setNav(view === 'work' || view === 'restart' || view === 'beauven' ? 'work' : view === 'home' ? spyId : null);
 
     if (loc.anchor && view === 'home') {
       window.requestAnimationFrame(function () { scrollToId(loc.anchor, first ? 'auto' : scrollMode()); });

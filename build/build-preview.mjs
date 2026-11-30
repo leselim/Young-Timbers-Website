@@ -66,8 +66,11 @@ const embedVideo = (html) =>
   html
     .replace(/src="(\/work\/[a-z0-9-]+\/[a-z0-9-]+\.mp4)"/g, (_, f) => `src="${dataUri(f, 'video/mp4')}"`)
     .replace(/poster="(\/work\/[a-z0-9-]+\/[a-z0-9-]+\.jpg)"/g, (_, f) => `poster="${dataUri(f, 'image/jpeg')}"`);
+/* The brand guide PDF is embedded too, so its download link works from the single file. */
+const embedPdf = (html) =>
+  html.replace(/href="(\/work\/[a-z0-9-]+\/[A-Za-z0-9-]+\.pdf)"/g, (_, f) => `href="${dataUri(f, 'application/pdf')}"`);
 const embed = (html) =>
-  embedVideo(html).replace(/<link rel="preload"[^>]*>/g, '').replace(IMG, (_, project, name) => {
+  embedPdf(embedVideo(html)).replace(/<link rel="preload"[^>]*>/g, '').replace(IMG, (_, project, name) => {
     const key = `${project}/${name}`;
     if (!assets[key]) {
       const file = readFileSync(resolve(root, `public/work/${project}/${name}.jpg`));
@@ -80,6 +83,7 @@ const html = readFileSync(resolve(here, 'preview.template.html'), 'utf8')
   .replace('__SELECTED_WORK__', () => embed(pages.selected))
   .replace('__WORK_PAGE__', () => embed(pages.work))
   .replace('__RESTART_PAGE__', () => embed(pages.restart))
+  .replace('__BEAUVEN_PAGE__', () => embed(pages.beauven))
   .replace('__NOT_FOUND_PAGE__', () => embed(pages.notFound))
   .replace('__ASSETS__', () => JSON.stringify(assets))
   .replace('__CSS__', () => css)

@@ -13,6 +13,7 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import WorkPage from './pages/WorkPage.jsx';
 import RestartPage from './pages/RestartPage.jsx';
+import BeauvenPage from './pages/BeauvenPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { RouterProvider, useRoute } from './lib/router.jsx';
 import { PROJECTS } from './content/projects.js';
@@ -20,7 +21,7 @@ import { VIEWPORT, sectionReveal, still } from './lib/motion.js';
 
 /* Pages that have their own project page, by project slug. A project
    with `page: true` in content/projects.js needs an entry here. */
-const PROJECT_PAGES = { restart: RestartPage };
+const PROJECT_PAGES = { restart: RestartPage, beauven: BeauvenPage };
 
 const HOME_TITLE = 'Young Timbers | Independent Digital Product Studio';
 

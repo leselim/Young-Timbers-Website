@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import SelectedWork from '../src/components/SelectedWork.jsx';
 import WorkPage from '../src/pages/WorkPage.jsx';
 import RestartPage from '../src/pages/RestartPage.jsx';
+import BeauvenPage from '../src/pages/BeauvenPage.jsx';
 import NotFound from '../src/pages/NotFound.jsx';
 
 export function renderAll() {
@@ -16,6 +17,7 @@ export function renderAll() {
     selected: renderToStaticMarkup(<SelectedWork />),
     work: renderToStaticMarkup(<WorkPage />),
     restart: renderToStaticMarkup(<RestartPage />),
+    beauven: renderToStaticMarkup(<BeauvenPage />),
     notFound: renderToStaticMarkup(<NotFound />),
   };
 }

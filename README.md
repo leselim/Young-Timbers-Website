@@ -38,6 +38,7 @@ configuration.
 | `/` | Home: hero, capabilities, about, process, services, selected work, FAQ, founder, contact |
 | `/work` | Work: independent ventures and client work, grouped |
 | `/work/restart` | RESTART project page (a short showcase) |
+| `/work/beauven` | Beauven project page (client work: thinking, identity, brand guide, screens and a website video) |
 | anything else | Not found page |
 
 The navigation is Home, About, Capabilities, Work and Contact. About, Capabilities and
@@ -62,6 +63,14 @@ Withheld material is removed from this repository and from `public/`, not hidden
 scripts. Keep full product documentation, extra screenshots and technical notes in the private
 internal documentation, never in this repo.
 
+## Client work: Beauven
+
+`/work/beauven` is a client project page. It explains our design thinking, shows the identity, links
+the delivered brand guide (`public/work/beauven/Beauven-Brand-Identity-Guide.pdf`), shows selected
+screens and plays a silent recording of the pre-launch website. The Beauven store opens on
+28 February 2027, so the screens and video show the pre-launch build. Replace them after launch if
+the site changes. The page keeps to design rationale: no stack, no architecture, no internal detail.
+
 ## Adding a project
 
 1. Add an entry to `src/content/projects.js` (`kind` is `venture` or `client`). It appears on
@@ -77,6 +86,7 @@ index.html              Vite entry, meta and font loading
 netlify.toml            build command, publish dir, SPA redirect
 public/                 copied to the site root at build time
   work/restart/         the RESTART screens and short silent video used publicly
+  work/beauven/         the Beauven screens, guide spreads, walkthrough video and brand guide PDF
 src/
   main.jsx              mounts the app
   App.jsx               routes and home page section order
@@ -86,7 +96,7 @@ src/
   lib/motion.js         easing curves and shared variants
   components/           Header, Hero, Capabilities, Intro, Process, Services,
                         SelectedWork, Faq, Founder, Contact, ContactForm, Footer
-  pages/                WorkPage, RestartPage, NotFound
+  pages/                WorkPage, RestartPage, BeauvenPage, NotFound
 build/                  generates the standalone preview
 docs/
   preview.html          single self-contained file, opens without a build step
